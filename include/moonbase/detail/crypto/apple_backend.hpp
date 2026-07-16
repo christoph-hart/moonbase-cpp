@@ -11,11 +11,30 @@
 #include <string_view>
 #include <vector>
 
+
+#if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
+#define Point DummyPoint
+#define Component DummyComponent
+#define MemoryBlock DummyMB
+#endif
+
 #include <CommonCrypto/CommonDigest.h>
 #include <Security/Security.h>
 
+#if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
+#undef Point
+#undef Component
+#undef MemoryBlock
+#endif
+
+
+#if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
+#include "der.hpp"
+#include "../../errors.hpp"
+#else
 #include "moonbase/detail/crypto/der.hpp"
 #include "moonbase/errors.hpp"
+#endif
 
 namespace moonbase::detail::crypto {
 

@@ -41,19 +41,19 @@
 
 #if MOONBASE_CRYPTO_BACKEND == MOONBASE_CRYPTO_APPLE
 #if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
-#include "detail/crypto/apple_backend.hpp"
+#include "apple_backend.hpp"
 #else
 #include "moonbase/detail/crypto/apple_backend.hpp"
 #endif
 #elif MOONBASE_CRYPTO_BACKEND == MOONBASE_CRYPTO_WINDOWS
 #if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
-#include "detail/crypto/windows_backend.hpp"
+#include "windows_backend.hpp"
 #else
 #include "moonbase/detail/crypto/windows_backend.hpp"
 #endif
 #else
 #if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
-#include "detail/crypto/openssl_backend.hpp"
+#include "openssl_backend.hpp"
 #else
 #include "moonbase/detail/crypto/openssl_backend.hpp"
 #endif
