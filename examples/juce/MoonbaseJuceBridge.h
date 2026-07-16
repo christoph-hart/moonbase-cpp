@@ -112,7 +112,9 @@ inline std::string pluginFormatTag(juce::AudioProcessor::WrapperType wrapper)
         case juce::AudioProcessor::wrapperType_AudioUnitv3:   return "AUv3";
         case juce::AudioProcessor::wrapperType_AAX:           return "AAX";
         case juce::AudioProcessor::wrapperType_Standalone:    return "Standalone";
+#if !HISE_USE_MOONBASE
         case juce::AudioProcessor::wrapperType_LV2:           return "LV2";
+#endif
         case juce::AudioProcessor::wrapperType_Unity:         return "Unity";
         case juce::AudioProcessor::wrapperType_Undefined:
         default:                                              return "Unknown";
@@ -185,6 +187,9 @@ inline void applyJuceMetadata(moonbase::licensing_options& options,
 // process-local RSA keypair never leaves the process, so the JUCE keyfile is
 // just an internal data shape, not a security boundary.
 class MoonbaseUnlockStatus : public juce::OnlineUnlockStatus
+#if HISE_USE_MOONBASE
+                           , public juce::ReferenceCountedObject
+#endif
 {
 public:
     explicit MoonbaseUnlockStatus(moonbase::licensing_options options,
@@ -995,9 +1000,20 @@ private:
             }
         }
 
+
+#if HISE_USE_MOONBASE
+		auto transport = std::make_shared<moonbase::juce_integration::juce_http_transport>();
+
+		auto instance = std::make_shared<moonbase::licensing>(
+			std::move(options), std::move(store), std::move(fingerprint), std::move(transport));
+#else
         auto instance = std::make_shared<moonbase::licensing>(
             std::move(options), std::move(store), std::move(fingerprint));
+#endif
+
         cache.emplace_back(key, instance);
+
+
         return instance;
     }
 
