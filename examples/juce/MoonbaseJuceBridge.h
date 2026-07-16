@@ -31,7 +31,11 @@
 #include <utility>
 #include <vector>
 
+#if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
+#include "../../include/moonbase/moonbase.hpp"
+#else
 #include <moonbase/moonbase.hpp>
+#endif
 
 #include <juce_core/juce_core.h>
 #include <juce_product_unlocking/juce_product_unlocking.h>

@@ -9,11 +9,19 @@
 #include <string>
 #include <system_error>
 
+#if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
+#include "../nlohmann/json.hpp"
+
+#include "detail/file_lock.hpp"
+#include "errors.hpp"
+#include "types.hpp"
+#else
 #include <nlohmann/json.hpp>
 
 #include "moonbase/detail/file_lock.hpp"
 #include "moonbase/errors.hpp"
 #include "moonbase/types.hpp"
+#endif
 
 namespace moonbase {
 

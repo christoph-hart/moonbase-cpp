@@ -11,6 +11,16 @@
 #include <string_view>
 #include <vector>
 
+#if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
+#include "../nlohmann/json.hpp"
+
+#include "detail/base64.hpp"
+#include "detail/crypto/crypto.hpp"
+#include "detail/time.hpp"
+#include "errors.hpp"
+#include "fingerprint.hpp"
+#include "types.hpp"
+#else
 #include <nlohmann/json.hpp>
 
 #include "moonbase/detail/base64.hpp"
@@ -19,6 +29,7 @@
 #include "moonbase/errors.hpp"
 #include "moonbase/fingerprint.hpp"
 #include "moonbase/types.hpp"
+#endif
 
 namespace moonbase {
 

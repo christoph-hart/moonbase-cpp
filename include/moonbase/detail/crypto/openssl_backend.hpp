@@ -18,8 +18,13 @@
 #include <openssl/rsa.h>
 #include <openssl/sha.h>
 
+#if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
+#include "detail/base64.hpp"
+#include "errors.hpp"
+#else
 #include "moonbase/detail/base64.hpp"
 #include "moonbase/errors.hpp"
+#endif
 
 namespace moonbase::detail::crypto {
 

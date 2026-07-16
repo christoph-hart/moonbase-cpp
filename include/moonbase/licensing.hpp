@@ -8,6 +8,20 @@
 #include <string_view>
 #include <utility>
 
+#if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
+#include "client.hpp"
+#include "default_fingerprint.hpp"
+#include "detail/base64.hpp"
+#include "errors.hpp"
+#include "fingerprint.hpp"
+#include "http.hpp"
+#ifndef MOONBASE_DISABLE_CURL_TRANSPORT
+#include "http_curl.hpp"
+#endif
+#include "store.hpp"
+#include "types.hpp"
+#include "validator.hpp"
+#else
 #include "moonbase/client.hpp"
 #include "moonbase/default_fingerprint.hpp"
 #include "moonbase/detail/base64.hpp"
@@ -20,6 +34,7 @@
 #include "moonbase/store.hpp"
 #include "moonbase/types.hpp"
 #include "moonbase/validator.hpp"
+#endif
 
 namespace moonbase {
 

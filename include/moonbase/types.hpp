@@ -6,10 +6,17 @@
 #include <string>
 #include <vector>
 
+#if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
+#include "../nlohmann/json.hpp"
+
+#include "detail/time.hpp"
+#include "errors.hpp"
+#else
 #include <nlohmann/json.hpp>
 
 #include "moonbase/detail/time.hpp"
 #include "moonbase/errors.hpp"
+#endif
 
 namespace moonbase {
 

@@ -14,6 +14,15 @@
 #include <string_view>
 #include <utility>
 
+#if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
+#include "../nlohmann/json.hpp"
+
+#include "client.hpp"
+#include "detail/url.hpp"
+#include "errors.hpp"
+#include "http.hpp"
+#include "types.hpp"
+#else
 #include <nlohmann/json.hpp>
 
 #include "moonbase/client.hpp"
@@ -21,6 +30,7 @@
 #include "moonbase/errors.hpp"
 #include "moonbase/http.hpp"
 #include "moonbase/types.hpp"
+#endif
 
 namespace moonbase {
 

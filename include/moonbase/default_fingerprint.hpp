@@ -26,8 +26,13 @@
 #include <unistd.h>
 #endif
 
+#if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
+#include "detail/crypto/crypto.hpp"
+#include "fingerprint.hpp"
+#else
 #include "moonbase/detail/crypto/crypto.hpp"
 #include "moonbase/fingerprint.hpp"
+#endif
 
 namespace moonbase {
 

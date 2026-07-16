@@ -8,7 +8,11 @@
 #include <system_error>
 #include <utility>
 
+#if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
+#include "errors.hpp"
+#else
 #include "moonbase/errors.hpp"
+#endif
 
 #if defined(_WIN32)
 #include <fcntl.h>

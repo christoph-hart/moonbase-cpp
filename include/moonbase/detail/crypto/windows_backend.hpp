@@ -22,8 +22,13 @@
 
 #include <bcrypt.h>
 
+#if defined(HISE_USE_MOONBASE) && HISE_USE_MOONBASE
+#include "detail/crypto/der.hpp"
+#include "errors.hpp"
+#else
 #include "moonbase/detail/crypto/der.hpp"
 #include "moonbase/errors.hpp"
+#endif
 
 namespace moonbase::detail::crypto {
 
